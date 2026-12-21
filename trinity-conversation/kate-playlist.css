@@ -144,3 +144,6 @@ footer p{grid-column:1/13;margin:0;font-size:.9375rem;color:var(--ink-2)}
 
 /* captions toggle */
 .pn button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+
+/* touch size: 44px minimum (2026-12-21) */
+.pn button{padding:15px 14px;min-height:44px}.btn{padding:15px 16px;min-height:44px}
