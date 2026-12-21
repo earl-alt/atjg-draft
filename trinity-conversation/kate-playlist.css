@@ -126,3 +126,18 @@ footer p{grid-column:1/13;margin:0;font-size:.9375rem;color:var(--ink-2)}
 .body .wrap.g:has(.browse[open]) .dock{grid-column:9/13;grid-row:1;position:sticky;top:16px}
 .body .wrap.g:has(.browse[open]) .browse{grid-column:1/9;grid-row:1;margin-top:0}
 @media(max-width:760px){.body .dock,.browse,.body .wrap.g:has(.browse[open]) .dock,.body .wrap.g:has(.browse[open]) .browse{grid-column:1/-1}.body .wrap.g:has(.browse[open]) .browse{grid-row:2}.body .wrap.g:has(.browse[open]) .dock{position:static}}
+
+/* one-page guest layout: note, player, list */
+.one h1.name{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1}
+.one .hero{padding:44px 0 8px}
+.one .herobtn{margin:22px 0 0}
+.one .sheetnote{font:400 1rem/1.5 var(--serif);color:var(--ink-2);margin:4px 0 12px;max-width:60ch}
+.about{padding:40px 0 48px;border-top:1px solid var(--rule)}
+.about .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:12px}
+.about .k{font:600 .75rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.about .card h3{margin:0 0 8px;font-size:1.25rem}
+.about .card p{margin:0}
+.about h2{margin:28px 0 8px}
+.about p{max-width:66ch}
+.about .btn{margin-top:8px}
+@media(max-width:760px){.about .cards{grid-template-columns:1fr}.one .hero{padding-top:28px}}
