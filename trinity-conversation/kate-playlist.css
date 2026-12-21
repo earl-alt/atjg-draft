@@ -114,3 +114,15 @@ footer p{grid-column:1/13;margin:0;font-size:.9375rem;color:var(--ink-2)}
 .sec .intro{font:400 1.125rem/1.4 var(--serif);color:var(--ink-2);margin:8px 0 18px}
 .sec:last-of-type{margin-bottom:28px}
 @media(max-width:760px){.chips .wrap{grid-template-columns:1fr 1fr}.chip:last-child{grid-column:1/-1}.sec h2{font-size:1.5rem}.sheet caption{display:block;padding-bottom:6px}}
+
+/* lead with one play button; list behind Browse by section */
+.body .wrap.g{grid-auto-flow:row dense}
+.body .dock{grid-column:4/10;grid-row:1;position:static}
+.browse{grid-column:1/13;grid-row:2;margin-top:28px}
+.browse>summary{cursor:pointer;font:600 .85rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:12px 0;list-style:none;border-top:1px solid var(--rule)}
+.browse>summary::-webkit-details-marker{display:none}
+.browse>summary::after{content:" +"}.browse[open]>summary::after{content:" \2212"}
+.browse .chips{margin:8px 0 24px}.browse .chips .wrap{width:auto;padding:0}
+.body .wrap.g:has(.browse[open]) .dock{grid-column:9/13;grid-row:1;position:sticky;top:16px}
+.body .wrap.g:has(.browse[open]) .browse{grid-column:1/9;grid-row:1;margin-top:0}
+@media(max-width:760px){.body .dock,.browse,.body .wrap.g:has(.browse[open]) .dock,.body .wrap.g:has(.browse[open]) .browse{grid-column:1/-1}.body .wrap.g:has(.browse[open]) .browse{grid-row:2}.body .wrap.g:has(.browse[open]) .dock{position:static}}
