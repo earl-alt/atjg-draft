@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>All That Jazz Global: a first look for Clay and Mr. McMickens</title>
+<title>All That Jazz Global: a first look for Clay and Charles</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0a08">
 <link rel="preload" href="../kate-smith-promotions/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kate-smith-promotions/kate-playlist.css"></head><body class="one">
 <a class="skip" href="#play">Skip to the player</a>
-<header class="mast"><div class="wrap g"><a class="brand" href="./"><b>All That Jazz Global</b><small>A first look for Clay and Mr. McMickens</small></a></div></header>
-<main id="main"><section class="hero"><div class="wrap g"><p class="kicker c1-12">A first look</p><h1 class="c1-12 name">Clay and Mr. McMickens</h1><p class="lede c1-8">Clay and Mr. McMickens, here is a first look at All That Jazz Global, a jazz broadcast I select and sequence from Bronzeville, Chicago. Press Play the sequence below and let it run.</p><p class="stamp c1-8">60 titles · 9:02:05. A sampler of the sequence, not the full broadcast. More titles are coming.</p></div></section>
+<header class="mast"><div class="wrap g"><a class="brand" href="./"><b>All That Jazz Global</b><small>A first look for Clay and Charles</small></a></div></header>
+<main id="main"><section class="hero"><div class="wrap g"><p class="kicker c1-12">A first look</p><h1 class="c1-12 name">Clay and Charles</h1><p class="lede c1-8">Clay and Charles, here is a first look at All That Jazz Global, a jazz broadcast I select and sequence from Bronzeville, Chicago. Press Play the sequence below and let it run.</p><p class="stamp c1-8">60 titles · 9:02:05. A sampler of the sequence, not the full broadcast. More titles are coming.</p></div></section>
 <section class="body"><div class="wrap g">
 <aside class="dock" id="play" aria-label="Player"><div class="screen"><div id="yt"></div><div class="poster" id="poster"><span class="mono">Press play</span></div></div>
 <p class="np mono" id="np" aria-live="polite">Ready. 60 titles</p>
-<div class="ctl"><button type="button" class="btn" id="go">Play the sequence</button><span class="pn"><button type="button" id="prev" aria-label="Previous title">Prev</button><button type="button" id="next" aria-label="Next title">Next</button></span></div></aside>
+<div class="ctl"><button type="button" class="btn" id="go">Play the sequence</button><span class="pn"><button type="button" id="prev" aria-label="Previous title">Prev</button><button type="button" id="next" aria-label="Next title">Next</button><button type="button" id="cc" aria-pressed="false" aria-label="Captions, off">Captions</button></span></div></aside>
 <details class="browse" id="browse"><summary>Browse by section</summary>
 <p class="sheetnote">Read the sheet. No sound needed. Every artist, title and channel is here, in order, with its length. Press play when you want to hear it.</p>
 <nav class="chips" aria-label="Sections"><div class="wrap"><a class="chip" href="#sequence"><span class="n">01</span><b>The Sequence</b><small>21 · 2:54:44</small></a><a class="chip" href="#footprints"><span class="n">02</span><b>Footprints</b><small>22 · 2:16:54</small></a><a class="chip" href="#collier"><span class="n">03</span><b>Isaiah Collier</b><small>15 · 3:17:03</small></a><a class="chip" href="#snarky"><span class="n">04</span><b>Snarky Puppy</b><small>1 · 30:21</small></a><a class="chip" href="#badu"><span class="n">05</span><b>Erykah Badu at North Sea Jazz</b><small>1 · 3:03</small></a></div></nav>
@@ -32,9 +32,12 @@ stopAll();token++;cur=k;mark();poster.hidden=true;playing=true;label();
 if(ready){P.loadVideoById(IDS[k]);return}
 if(failed){basic(k);return}
 pending=k}
-function basic(k){var f=document.getElementById('yt');if(f&&f.tagName==='IFRAME'){f.src='https://www.youtube.com/embed/'+IDS[k]+'?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&iv_load_policy=3&origin='+encodeURIComponent(location.origin)}}
-function noCC(){try{if(P&&P.unloadModule){P.unloadModule('captions');P.unloadModule('cc')}}catch(x){}}
-function onState(e){var s=e.data;if(s===1||s===3)noCC();
+function basic(k){var f=document.getElementById('yt');if(f&&f.tagName==='IFRAME'){f.src='https://www.youtube.com/embed/'+IDS[k]+'?autoplay=1&rel=0&playsinline=1&cc_load_policy='+(ccOn?1:0)+'&iv_load_policy=3&origin='+encodeURIComponent(location.origin)}}
+var ccOn=false;
+function noCC(){if(ccOn)return;try{if(P&&P.unloadModule){P.unloadModule('captions');P.unloadModule('cc')}if(P&&P.setOption)P.setOption('captions','track',{})}catch(x){}}
+function yesCC(){try{if(P&&P.loadModule){P.loadModule('captions');P.loadModule('cc')}}catch(x){}}
+function ccLater(){var t=token;[1000,3000,6000].forEach(function(ms){setTimeout(function(){if(t===token){if(ccOn)yesCC();else noCC()}},ms)})}
+function onState(e){var s=e.data;if(s===1||s===3){if(ccOn)yesCC();else noCC()}if(s===1)ccLater();
 if(s===1){playing=true;errs=0;var d=P.getVideoData&&P.getVideoData();if(d&&d.video_id&&d.video_id!==IDS[cur]){var j=at(d.video_id);if(j>=0){cur=j;mark()}}}
 else if(s===2){playing=false}
 else if(s===0){playing=false;var t=token;if(cur<N-1){setTimeout(function(){if(t===token)play(cur+1)},400)}else{cur=-1;mark();np.textContent='End of the sampler.'}}
@@ -46,6 +49,7 @@ window.onYouTubeIframeAPIReady=function(){if(P)return;P=new YT.Player('yt',{widt
 (function(){var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=function(){failed=true};document.head.appendChild(t);
 setTimeout(function(){if(!ready){failed=true;var d=document.getElementById('yt');if(d&&d.tagName!=='IFRAME'){var f=document.createElement('iframe');f.id='yt';f.title='YouTube player';f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='width:100%;height:100%;border:0';d.parentNode.replaceChild(f,d)}if(pending!==null){var k=pending;pending=null;basic(k)}}},8000)})();
 go.onclick=function(){if(cur<0){play(0);return}if(ready){if(playing){P.pauseVideo()}else{P.playVideo()}}else{play(cur)}};
+var ccb=document.getElementById('cc');if(ccb)ccb.onclick=function(){ccOn=!ccOn;ccb.setAttribute('aria-pressed',ccOn?'true':'false');ccb.setAttribute('aria-label',ccOn?'Captions, on':'Captions, off');if(ccOn)yesCC();else noCC();if(failed&&cur>=0)basic(cur)};
 document.getElementById('next').onclick=function(){play(cur<0?0:cur+1)};
 document.getElementById('prev').onclick=function(){play(Math.max(cur-1,0))};
 rows.forEach(function(r){var b=r.querySelector('.pick');if(b)b.onclick=function(){play(at(r.dataset.vid))}});
