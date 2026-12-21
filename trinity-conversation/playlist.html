@@ -33,8 +33,9 @@ stopAll();token++;cur=k;mark();poster.hidden=true;playing=true;label();
 if(ready){P.loadVideoById(IDS[k]);return}
 if(failed){basic(k);return}
 pending=k}
-function basic(k){var f=document.getElementById('yt');if(f&&f.tagName==='IFRAME'){f.src='https://www.youtube.com/embed/'+IDS[k]+'?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin)}}
-function onState(e){var s=e.data;
+function basic(k){var f=document.getElementById('yt');if(f&&f.tagName==='IFRAME'){f.src='https://www.youtube.com/embed/'+IDS[k]+'?autoplay=1&rel=0&playsinline=1&cc_load_policy=0&iv_load_policy=3&origin='+encodeURIComponent(location.origin)}}
+function noCC(){try{if(P&&P.unloadModule){P.unloadModule('captions');P.unloadModule('cc')}}catch(x){}}
+function onState(e){var s=e.data;if(s===1||s===3)noCC();
 if(s===1){playing=true;errs=0;var d=P.getVideoData&&P.getVideoData();if(d&&d.video_id&&d.video_id!==IDS[cur]){var j=at(d.video_id);if(j>=0){cur=j;mark()}}}
 else if(s===2){playing=false}
 else if(s===0){playing=false;var t=token;if(cur<N-1){setTimeout(function(){if(t===token)play(cur+1)},400)}else{cur=-1;mark();np.textContent='End of the sampler.'}}
@@ -42,7 +43,7 @@ label()}
 function onErr(e){var me=cur,t=token,c=e&&e.data;errs++;if(rows[me])rows[me].classList.add('na');playing=false;label();
 if(errs>=3){np.innerHTML='YouTube is not playing here. <a href="https://www.youtube.com/watch?v='+IDS[me]+'" target="_blank" rel="noopener">Open title '+(me+1)+' on YouTube</a>';return}
 np.textContent='Title '+(me+1)+' will not play here (YouTube error '+c+'). Skipping.';setTimeout(function(){if(t===token&&me<N-1)play(me+1)},2500)}
-window.onYouTubeIframeAPIReady=function(){if(P)return;P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,origin:location.origin},events:{onReady:function(){ready=true;if(pending!==null){var k=pending;pending=null;P.loadVideoById(IDS[k])}},onStateChange:onState,onError:onErr}})};
+window.onYouTubeIframeAPIReady=function(){if(P)return;P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,cc_load_policy:0,iv_load_policy:3,origin:location.origin},events:{onReady:function(){ready=true;if(pending!==null){var k=pending;pending=null;P.loadVideoById(IDS[k])}},onStateChange:onState,onError:onErr}})};
 (function(){var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=function(){failed=true};document.head.appendChild(t);
 setTimeout(function(){if(!ready){failed=true;var d=document.getElementById('yt');if(d&&d.tagName!=='IFRAME'){var f=document.createElement('iframe');f.id='yt';f.title='YouTube player';f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='width:100%;height:100%;border:0';d.parentNode.replaceChild(f,d)}if(pending!==null){var k=pending;pending=null;basic(k)}}},8000)})();
 go.onclick=function(){if(cur<0){play(0);return}if(ready){if(playing){P.pauseVideo()}else{P.playVideo()}}else{play(cur)}};
